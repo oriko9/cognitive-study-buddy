@@ -40,13 +40,10 @@ verdict live only in the open tab.
 npm install
 ```
 
-Create `.env.local` with a server-side Gemini API key — **never** prefix it
-with `VITE_`, since Vite inlines every `VITE_`-prefixed variable into the
-client bundle and would publish the key:
-
-```
-GEMINI_API_KEY=your-key-here
-```
+Create `.env.local` (gitignored) and set the variable `GEMINI_API_KEY` in it
+to your own server-side key — **never** prefix it with `VITE_`, since Vite
+inlines every `VITE_`-prefixed variable into the client bundle and would
+publish the key.
 
 ```bash
 npm run dev            # app only, no api/ functions
