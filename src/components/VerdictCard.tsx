@@ -1,4 +1,5 @@
 import type { EvaluateResult, GenerateResult } from '../lib/contracts.js';
+import { getTextDirection } from '../lib/text-direction.js';
 
 /**
  * D6: the score and the one-sentence justification, shown to the student.
@@ -16,16 +17,24 @@ export function VerdictCard({
 }) {
   const topic = generated.topics.find((entry) => entry.id === verdict.topicId);
   const percent = Math.round(verdict.score * 100);
+  const topicLabel = topic === undefined ? 'Verdict' : topic.title;
 
   return (
     <section className="rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-5">
-      <p className="text-xs uppercase tracking-wide text-indigo-300">
-        {topic === undefined ? 'Verdict' : topic.title}
+      <p
+        dir={getTextDirection(topicLabel)}
+        className="text-start text-xs uppercase tracking-wide text-indigo-300"
+      >
+        {topicLabel}
       </p>
       <h2 data-testid="verdict-score" className="mt-2 text-3xl font-semibold">
         {percent}%
       </h2>
-      <p data-testid="verdict-justification" className="mt-3 text-sm text-slate-300">
+      <p
+        data-testid="verdict-justification"
+        dir={getTextDirection(verdict.justification)}
+        className="mt-3 text-start text-sm text-slate-300"
+      >
         {verdict.justification}
       </p>
       <button

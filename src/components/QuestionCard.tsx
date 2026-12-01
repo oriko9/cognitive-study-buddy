@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MAX_ANSWER_CHARS, type GenerateResult } from '../lib/contracts.js';
+import { getTextDirection } from '../lib/text-direction.js';
 
 /** D4: one open question, and the topics it was drawn from. */
 export function QuestionCard({
@@ -13,13 +14,22 @@ export function QuestionCard({
 }) {
   const [answer, setAnswer] = useState('');
   const topic = generated.topics.find((entry) => entry.id === generated.question.topicId);
+  const topicLabel =
+    topic === undefined ? 'Question' : `${topic.title} — page ${String(topic.page)}`;
 
   return (
     <section className="rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-5">
-      <p className="text-xs uppercase tracking-wide text-indigo-300">
-        {topic === undefined ? 'Question' : `${topic.title} — page ${String(topic.page)}`}
+      <p
+        dir={getTextDirection(topicLabel)}
+        className="text-start text-xs uppercase tracking-wide text-indigo-300"
+      >
+        {topicLabel}
       </p>
-      <h2 data-testid="question-prompt" className="mt-2 text-lg font-semibold">
+      <h2
+        data-testid="question-prompt"
+        dir={getTextDirection(generated.question.prompt)}
+        className="mt-2 text-start text-lg font-semibold"
+      >
         {generated.question.prompt}
       </h2>
 
@@ -32,6 +42,7 @@ export function QuestionCard({
         rows={6}
         data-testid="answer-input"
         placeholder="Answer in your own words."
+        dir="auto"
         className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
       />
 
@@ -51,7 +62,7 @@ export function QuestionCard({
         <summary className="cursor-pointer">Topics found in this deck</summary>
         <ul className="mt-2 space-y-1">
           {generated.topics.map((entry) => (
-            <li key={entry.id}>
+            <li key={entry.id} dir={getTextDirection(entry.title)} className="text-start">
               {entry.title} — page {entry.page}
             </li>
           ))}
